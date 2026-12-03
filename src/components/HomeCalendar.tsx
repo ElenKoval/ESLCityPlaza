@@ -65,10 +65,11 @@ export function HomeCalendar({
   demoMode?: boolean;
   topics?: Record<string, { id: string; title: string }>;
 }) {
+  // "Today" is the club's (Los Angeles) calendar date, so the server
+  // render (UTC) and the browser agree, e.g. in the evening Pacific time.
   const today = useMemo(() => {
-    const t = new Date();
-    t.setHours(0, 0, 0, 0);
-    return t;
+    const la = laDateParts(new Date());
+    return new Date(la.year, la.monthIndex, la.day);
   }, []);
 
   const [cursor, setCursor] = useState(
