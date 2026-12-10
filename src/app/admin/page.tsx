@@ -59,7 +59,7 @@ export default async function AdminPage() {
         <p className="lead">
           Open <strong>Who signed up</strong> to see names, add a participant,
           or manage the waitlist. Coordinators can change the meeting place.
-          Tech can also change time, title, and capacity.
+          Tech can also change time and title.
         </p>
         <AdminClasses
           classes={items}

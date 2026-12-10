@@ -53,16 +53,6 @@ function CreateClassForm() {
         Monday or Friday only. Enter the start time (usually 1:00 PM) — class
         length is always 2 hours.
       </p>
-      <label>
-        Capacity
-        <input
-          name="capacity"
-          type="number"
-          min={1}
-          max={15}
-          defaultValue={15}
-        />
-      </label>
       <p className="sub" style={{ margin: 0, fontSize: "0.85rem" }}>
         Max 15 people. Sign-up opens 6 weeks before the class.
       </p>
@@ -144,16 +134,6 @@ function EditClassForm({ item, role }: { item: ClassRow; role: Role }) {
                 defaultValue={toLosAngelesDatetimeLocal(item.starts_at)}
               />
             </label>
-            <label>
-              Capacity
-              <input
-                name="capacity"
-                type="number"
-                min={1}
-                max={15}
-                defaultValue={item.capacity}
-              />
-            </label>
           </>
         )}
         {state?.error && <p className="error">{state.error}</p>}
@@ -197,7 +177,6 @@ export function AdminClasses({
                   className="class-meta__place"
                   as="span"
                 />
-                <span>Capacity: {item.capacity}</span>
                 <span>Signed up: {item.enrollment_count ?? 0}</span>
               </div>
               <details className="class-signups">

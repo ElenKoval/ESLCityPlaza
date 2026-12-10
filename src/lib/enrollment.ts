@@ -74,7 +74,26 @@ export function enrollStatus(startsAt: string | Date, now = new Date()) {
   return "open" as const;
 }
 
+/**
+ * Capacity limit is off: sign-up never closes and no waitlist starts.
+ * Special limits for a meeting are posted in Announcements instead.
+ * Set to true to bring the per-meeting capacity back.
+ */
+export const CAPACITY_LIMIT_ON = false;
+
+export function isClassFull(taken: number, capacity: number) {
+  return CAPACITY_LIMIT_ON && taken >= capacity;
+}
+
+function signedUpText(taken: number) {
+  const n = Math.max(0, taken);
+  if (n === 0) return "No one signed up yet";
+  if (n === 1) return "1 person signed up";
+  return `${n} people signed up`;
+}
+
 export function spotsAvailableLabel(taken: number, capacity: number) {
+  if (!CAPACITY_LIMIT_ON) return signedUpText(taken);
   const left = Math.max(0, capacity - taken);
   if (left === 0) return CLASS_FULL_MESSAGE;
   if (left === 1) return "1 spot available";
@@ -82,6 +101,7 @@ export function spotsAvailableLabel(taken: number, capacity: number) {
 }
 
 export function signedUpCountLabel(taken: number, capacity: number) {
+  if (!CAPACITY_LIMIT_ON) return signedUpText(taken);
   const n = Math.max(0, taken);
   const cap = Math.max(0, capacity);
   if (n === 1) return `1 of ${cap} signed up`;

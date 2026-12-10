@@ -7,7 +7,11 @@ import {
   unenrollClass,
   type ActionState,
 } from "@/app/actions";
-import { enrollStatus, spotsAvailableLabel } from "@/lib/enrollment";
+import {
+  enrollStatus,
+  isClassFull,
+  spotsAvailableLabel,
+} from "@/lib/enrollment";
 import { classLocation, formatClassHours, formatClassWhen } from "@/lib/class-schedule";
 import { ClassTopicChip } from "@/components/ClassTopicChip";
 import { LinkifiedText } from "@/components/LinkifiedText";
@@ -78,7 +82,7 @@ export function ClassList({
     <div className="panel class-list">
       {items.map((item) => {
         const count = item.enrollment_count ?? 0;
-        const full = count >= item.capacity;
+        const full = isClassFull(count, item.capacity);
         const status = enrollStatus(item.starts_at);
         return (
           <article key={item.id} className="class-item">

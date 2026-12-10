@@ -8,6 +8,7 @@ import {
   canEnrollNow,
   CLASS_CAPACITY,
   CLASS_FULL_MESSAGE,
+  isClassFull,
   CLOSED_CLASS_MESSAGE,
   isClosedClassDate,
   isPlazaCalendarClass,
@@ -1360,7 +1361,7 @@ export async function addClassEnrollment(
     .select("*", { count: "exact", head: true })
     .eq("class_id", classId);
   const cap = Math.min(classRow.capacity, CLASS_CAPACITY);
-  if ((count ?? 0) >= cap) {
+  if (isClassFull(count ?? 0, cap)) {
     return { error: CLASS_FULL_MESSAGE };
   }
 
@@ -2115,7 +2116,7 @@ export async function enrollClass(
     .select("*", { count: "exact", head: true })
     .eq("class_id", classId);
 
-  if ((count ?? 0) >= cap) {
+  if (isClassFull(count ?? 0, cap)) {
     return { error: CLASS_FULL_MESSAGE };
   }
 
@@ -2240,7 +2241,7 @@ export async function joinWaitlist(
     .select("*", { count: "exact", head: true })
     .eq("class_id", classId);
   const cap = Math.min(classRow.capacity, CLASS_CAPACITY);
-  if ((enrolledCount ?? 0) < cap) {
+  if (!isClassFull(enrolledCount ?? 0, cap)) {
     return { error: "A spot is still open — use Sign up instead" };
   }
 

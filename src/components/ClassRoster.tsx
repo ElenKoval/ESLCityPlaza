@@ -9,6 +9,7 @@ import {
   removeWaitlistMember,
   type ActionState,
 } from "@/app/actions";
+import { CAPACITY_LIMIT_ON } from "@/lib/enrollment";
 import { canAddToClass, canRemoveFromClass } from "@/lib/roles";
 import type { ClassRoster, Role } from "@/lib/types";
 
@@ -218,8 +219,9 @@ export function ClassSignupList({
   actorRole: Role;
   members?: RosterMemberOption[];
 }) {
-  const seatsLeft =
-    typeof capacity === "number"
+  const seatsLeft = !CAPACITY_LIMIT_ON
+    ? Number.POSITIVE_INFINITY
+    : typeof capacity === "number"
       ? Math.max(0, capacity - people.length)
       : 0;
   const waiting = waitlist ?? [];

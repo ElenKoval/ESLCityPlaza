@@ -7,6 +7,7 @@ import { enrollClass } from "@/app/actions";
 import { CancelClassControl } from "@/components/CancelClassControl";
 import {
   enrollStatus,
+  isClassFull,
   isClosedClassDate,
   signedUpCountLabel,
   spotsAvailableLabel,
@@ -347,7 +348,7 @@ export function HomeCalendar({
             ) : (
               dayClasses.map((c) => {
                 const count = c.enrollment_count ?? 0;
-                const full = count >= c.capacity;
+                const full = isClassFull(count, c.capacity);
                 const rawStatus = enrollStatus(c.starts_at);
                 const status =
                   demoMode && rawStatus === "too_early" ? "open" : rawStatus;
