@@ -4,7 +4,7 @@ import { HomeTopicCard } from "@/components/HomeTopicCard";
 import { MeetSpot } from "@/components/MeetSpot";
 import { getProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { CLASS_DURATION_MS } from "@/lib/enrollment";
+import { CLASS_DURATION_MS, SIGNUP_ON } from "@/lib/enrollment";
 import { ensureUpcomingClasses } from "@/lib/ensure-classes";
 import {
   attachWaitlistToClasses,
@@ -183,7 +183,9 @@ export default async function HomePage() {
           {access === "approved" ? (
             <>
               <h1 className="hero-stage__brand">Welcome, {firstName}!</h1>
-              <WelcomeLessons classes={classes} topics={topics} />
+              {SIGNUP_ON && (
+                <WelcomeLessons classes={classes} topics={topics} />
+              )}
               {needsProfileSetup(profile) && (
                 <aside className="home-profile-nudge">
                   <h2 className="home-profile-nudge__title">

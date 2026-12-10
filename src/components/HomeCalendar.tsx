@@ -8,6 +8,7 @@ import { CancelClassControl } from "@/components/CancelClassControl";
 import {
   enrollStatus,
   isClassFull,
+  SIGNUP_ON,
   isClosedClassDate,
   signedUpCountLabel,
   spotsAvailableLabel,
@@ -303,7 +304,9 @@ export function HomeCalendar({
         {access === "guest" && (
           <div className="home-cal__cta">
             <p className="home-cal__lock">
-              <Link href="/login">Log in to sign up</Link>
+              <Link href="/login">
+                {SIGNUP_ON ? "Log in to sign up" : "Log in"}
+              </Link>
             </p>
             <p className="home-cal__hint">
               Not a member? <Link href="/register">Apply to join</Link>.
@@ -312,7 +315,9 @@ export function HomeCalendar({
         )}
         {access === "pending" && (
           <p className="home-cal__lock">
-            Your application is under review — sign-up unlocks after approval.
+            {SIGNUP_ON
+              ? "Your application is under review — sign-up unlocks after approval."
+              : "Your application is under review."}
           </p>
         )}
         {access === "rejected" && (
@@ -324,7 +329,7 @@ export function HomeCalendar({
         {message && <p className="success">{message}</p>}
         {error && <p className="error">{error}</p>}
 
-        {access === "approved" && isUpcomingClassDate(selected) && (
+        {SIGNUP_ON && access === "approved" && isUpcomingClassDate(selected) && (
           <div className="home-cal__signup">
             {isClosedClassDate(selected) ? (
               <div className="home-cal__signup-row">

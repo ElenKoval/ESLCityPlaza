@@ -16,6 +16,7 @@ import {
 } from "@/lib/class-schedule";
 import { ClassSignupList, type RosterMemberOption } from "@/components/ClassRoster";
 import { LinkifiedText } from "@/components/LinkifiedText";
+import { SIGNUP_ON } from "@/lib/enrollment";
 import { canEditClassSchedule, type Role } from "@/lib/roles";
 import type { ClassRoster, ClassRow } from "@/lib/types";
 
@@ -177,8 +178,11 @@ export function AdminClasses({
                   className="class-meta__place"
                   as="span"
                 />
-                <span>Signed up: {item.enrollment_count ?? 0}</span>
+                {SIGNUP_ON && (
+                  <span>Signed up: {item.enrollment_count ?? 0}</span>
+                )}
               </div>
+              {SIGNUP_ON && (
               <details className="class-signups">
                 <summary>
                   Who signed up
@@ -193,6 +197,7 @@ export function AdminClasses({
                   members={members}
                 />
               </details>
+              )}
               <div className="class-actions">
                 <EditClassForm item={item} role={role} />
                 <DeleteButton id={item.id} />

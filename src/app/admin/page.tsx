@@ -1,6 +1,7 @@
 import { requireStaff } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { AdminClasses } from "@/components/AdminClasses";
+import { SIGNUP_ON } from "@/lib/enrollment";
 import { ensureUpcomingClasses } from "@/lib/ensure-classes";
 import { loadClassRostersFor } from "@/lib/load-class-rosters";
 import type { Role } from "@/lib/roles";
@@ -57,9 +58,14 @@ export default async function AdminPage() {
       <section className="section">
         <h2>Schedule</h2>
         <p className="lead">
-          Open <strong>Who signed up</strong> to see names, add a participant,
-          or manage the waitlist. Coordinators can change the meeting place.
-          Tech can also change time and title.
+          {SIGNUP_ON && (
+            <>
+              Open <strong>Who signed up</strong> to see names, add a
+              participant, or manage the waitlist.{" "}
+            </>
+          )}
+          Coordinators can change the meeting place. Tech can also change
+          time and title.
         </p>
         <AdminClasses
           classes={items}

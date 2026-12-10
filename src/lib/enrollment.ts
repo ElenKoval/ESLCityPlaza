@@ -75,6 +75,13 @@ export function enrollStatus(startsAt: string | Date, now = new Date()) {
 }
 
 /**
+ * Meeting sign-up is hidden for now (Dec 2026): no Sign up buttons, no
+ * "My meetings", no "Who signed up". Everything still works underneath;
+ * set to true to bring sign-up back.
+ */
+export const SIGNUP_ON = false;
+
+/**
  * Capacity limit is off: sign-up never closes and no waitlist starts.
  * Special limits for a meeting are posted in Announcements instead.
  * Set to true to bring the per-meeting capacity back.
